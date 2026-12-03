@@ -4,7 +4,7 @@
 
 ### PostgreSQL
 
-- Version 16 and above is supported
+- Version 17 and above is supported
 - The postgis extension must be installed on the database. Most cloud providers handle this, but if you are running your own PostgreSQL you need to do it manually. See the [postgis documentation](https://postgis.net/documentation/getting_started/).
 
 ## Search & Sanctions Screening
