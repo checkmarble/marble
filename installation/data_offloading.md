@@ -7,7 +7,9 @@ The offloading bucket is a **required** part of a Marble deployment. It is used 
 - the details of score computations
 - the match payloads of screenings and continuous screenings (this can be turned off with `SCREENING_OFFLOADING_ENABLED=false`)
 
-It is configured with the `OFFLOADING_BUCKET_URL` environment variable, which **must be set on both the background worker and the API server**. The worker will refuse to start without it.
+It is configured with the `OFFLOADING_BUCKET_URL` environment variable, which **must be set on both the background worker and the API server, with the same value**. The worker will refuse to start without it.
+
+> ⚠️ The worker writes data to the bucket, and the API server reads it back. An API server without the bucket URL (or with a different one) will not fail, but it will silently miss the data stored by the worker: for example, decisions will be displayed without their rule execution details.
 
 See the object storage section of the [`.env.example`](https://github.com/checkmarble/marble-backend/blob/main/.env.example) file for the supported providers and URL formats.
 

@@ -66,7 +66,7 @@ Supported Providers:
 Configuration details are available in `.env.example`.
 The .env file expects two different buckets for the two purposes, but you may use the same bucket for both.
 
-> ⚠️ **Note**: The offloading bucket (`OFFLOADING_BUCKET_URL`) is required and must be set on both the worker and the API server. We also strongly suggest you configure data offloading to run in production. See [data offloading](./data_offloading.md)
+> ⚠️ **Note**: The offloading bucket (`OFFLOADING_BUCKET_URL`) is required and must be set, with the same value, on both the worker and the API server. Without it on the API server, data written by the worker (such as rule execution details) will be missing. We also strongly suggest you configure data offloading to run in production. See [data offloading](./data_offloading.md)
 
 ### 3. Google Cloud service account
 
