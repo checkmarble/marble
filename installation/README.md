@@ -57,7 +57,7 @@ Marble consists of three main services:
 
 In addition, Marble relies on a few supporting services:
 
-- **PostgreSQL** (v16+) — primary datastore and job queue
+- **PostgreSQL** (v17+) — primary datastore and job queue
 - **Redis** — cache used by the backend and worker. Currently optional but increasingly required as more features depend on it; we recommend configuring it. See [Production Deployment](./production_run.md#6-redis) for details.
 - **Elasticsearch + Motiva** — only needed for sanctions screening
 - **Blob storage** (GCS / S3 / Azure) and a **Firebase project** for authentication
