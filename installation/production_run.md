@@ -17,7 +17,7 @@ Before starting a production deployment, ensure you have:
 
 ### Required Infrastructure
 
-- Production-grade PostgreSQL database (v16+)
+- Production-grade PostgreSQL database (v17+)
 - Blob storage bucket (GCS, S3...)
 - Firebase project
 - Redis instance (recommended — see [Redis](#6-redis) below)

@@ -6,7 +6,7 @@
 ## Requirements
 
 - An Ubuntu 24.10 system (this guide will assume you wish to deploy Marble on a single machine, feel free to adapt configuration if you deploy on several).
-- PostgreSQL database (≥ 15.0).
+- PostgreSQL database (≥ 17.0).
 - Redis instance (recommended — set `REDIS_HOST` in the configuration; optional for now but increasingly required).
 - NodeJS
 - Golang
