@@ -207,6 +207,25 @@ The Marble platform consists of three services:
    - Use service mesh
    - Configure ingress
 
+### Reverse proxy and client IP address (`x-real-ip`)
+
+Marble uses the `x-real-ip` request header to identify the IP address of the client. It is used by access-hardening features, which are opt-in: restricting access to a list of allowed networks, and rate limiting of the SSO discovery step on the login page.
+
+Marble can only trust this header if it is **set by the reverse proxy (or load balancer) in front of Marble**, never by the client. Your proxy must:
+
+1. **strip** any `x-real-ip` header sent by the client from the incoming request, and
+2. **set** it to the network IP address of the client before forwarding the request to Marble.
+
+If your proxy forwards a client-provided value, clients can spoof their IP address and bypass these protections. If the header is missing, the allowed-networks restriction is not applied.
+
+With nginx, for example, `proxy_set_header` replaces any value sent by the client:
+
+```nginx
+proxy_set_header X-Real-IP $remote_addr;
+```
+
+If another proxy or load balancer sits in front of this one, make sure the address you set is the real client address and not the address of the previous proxy.
+
 ## App Configuration
 
 You will find a complete guide of environment variables to pass to the Marble app in [our documentation](https://docs.checkmarble.com/docs/technical-configuration#/).
