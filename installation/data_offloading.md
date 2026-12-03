@@ -7,10 +7,7 @@ The offloading bucket is a **required** part of a Marble deployment. It is used 
 - the details of score computations
 - the match payloads of screenings and continuous screenings (this can be turned off with `SCREENING_OFFLOADING_ENABLED=false`)
 
-It is configured with the `OFFLOADING_BUCKET_URL` environment variable:
-
-- on the background worker: **required**. The worker will refuse to start without it.
-- on the API server: optional, but it should be set as well. When it is not set on the API, the rule execution details of decisions created through the API are stored in the database.
+It is configured with the `OFFLOADING_BUCKET_URL` environment variable, which **must be set on both the background worker and the API server**. The worker will refuse to start without it.
 
 See the object storage section of the [`.env.example`](https://github.com/checkmarble/marble-backend/blob/main/.env.example) file for the supported providers and URL formats.
 
@@ -24,7 +21,7 @@ However, storing those details can quickly create pressure on the database disk 
 
 As soon as an offloading bucket is configured, the rule execution details of new decisions are written directly to it instead of the database. In addition, it is possible to configure Marble to move the details of older decisions, still stored in the database, to this bucket. You do this by configuring the environment variables:
 
-- on the background worker: `OFFLOADING_ENABLED` to `true` (and `OFFLOADING_BUCKET_URL`, which is always required on the worker)
+- on the background worker: `OFFLOADING_ENABLED` to `true` (and `OFFLOADING_BUCKET_URL`)
 - on the API server: `OFFLOADING_BUCKET_URL`
 
 The `OFFLOADING_JOB_INTERVAL`, `OFFLOADING_BEFORE`, `OFFLOADING_BATCH_SIZE`, `OFFLOADING_SAVE_POINTS` and `OFFLOADING_WRITES_PER_SEC` may further be configured on the background worker, but the default values should work in most cases. See the Marble deployment guide on Github for more details on those variables. By default, Marble will offload data on decisions older than a week.
