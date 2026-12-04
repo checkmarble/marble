@@ -211,7 +211,7 @@ The Marble platform consists of three services:
 
 Marble uses the `x-real-ip` request header to identify the IP address of the client. It is used by access-hardening features, which are opt-in: restricting access to a list of allowed networks, and rate limiting of the SSO discovery step on the login page.
 
-Marble can only trust this header if it is **set by the reverse proxy (or load balancer) in front of Marble**, never by the client. Your proxy must:
+Marble trusts this header, so it must be **set by the reverse proxy (or load balancer) in front of Marble**, never by the client. Your proxy must:
 
 1. **strip** any `x-real-ip` header sent by the client from the incoming request, and
 2. **set** it to the network IP address of the client before forwarding the request to Marble.
