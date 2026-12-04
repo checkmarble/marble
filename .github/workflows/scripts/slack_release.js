@@ -3,13 +3,17 @@ const fetch = require('node-fetch');
 function parseMarkdownToSlackBlocks(markdownText, prBaseUrl) {
   const blocks = [];
 
-  // Fonction utilitaire pour ajouter un bloc texte
-  function addTextBlock(text) {
-    if (text && text.trim()) {
-      blocks.push({
-        type: 'section',
-        text: { type: 'mrkdwn', text },
-      });
+  // Ajoute le texte en blocs Slack : un bloc par titre (# ou ##).
+  // Slack limite le texte d'un bloc "section" à 3000 caractères.
+  function addTextBlocks(segment) {
+    for (const part of segment.split(/^(?=#{1,2} )/m)) {
+      const text = formatMarkdownText(part, prBaseUrl);
+      if (text) {
+        blocks.push({
+          type: 'section',
+          text: { type: 'mrkdwn', text },
+        });
+      }
     }
   }
 
@@ -25,8 +29,7 @@ function parseMarkdownToSlackBlocks(markdownText, prBaseUrl) {
   function processNextImage(match, url, alt, start, end) {
     // Texte avant l'image
     if (start > cursor) {
-      let segment = text.substring(cursor, start);
-      addTextBlock(formatMarkdownText(segment, prBaseUrl));
+      addTextBlocks(text.substring(cursor, start));
     }
     // Image
     blocks.push({
@@ -56,8 +59,7 @@ function parseMarkdownToSlackBlocks(markdownText, prBaseUrl) {
 
   // Texte restant après la dernière image
   if (cursor < text.length) {
-    let segment = text.substring(cursor);
-    addTextBlock(formatMarkdownText(segment, prBaseUrl));
+    addTextBlocks(text.substring(cursor));
   }
 
   return blocks;
